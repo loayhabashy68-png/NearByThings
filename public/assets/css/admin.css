@@ -219,6 +219,7 @@
 
 .chart-labels {
   display: flex;
+  flex-direction: row-reverse;
   justify-content: space-between;
   margin-top: 8px;
   font-size: 12px;
