@@ -56,10 +56,51 @@ document.querySelectorAll('.js-auto-submit').forEach(function (field) {
   });
 });
 
+const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 const favButtons = document.querySelectorAll('.js-fav');
 
 favButtons.forEach(function (button) {
   button.addEventListener('click', function () {
-    button.classList.toggle('is-active');
+    if (!button.dataset.url) {
+      button.classList.toggle('is-active');
+      return;
+    }
+
+    fetch(button.dataset.url, {
+      method: 'POST',
+      headers: {
+        'X-CSRF-TOKEN': csrfToken,
+        Accept: 'application/json',
+      },
+    })
+      .then(function (response) {
+        if (response.status === 401) {
+          window.location.href = '/login';
+          return null;
+        }
+        return response.json().then(function (data) {
+          return { ok: response.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        if (!result) {
+          return;
+        }
+
+        showToast(result.data.message, !result.ok);
+
+        if (result.ok) {
+          button.classList.toggle('is-active', result.data.favorited);
+          button.setAttribute('aria-pressed', result.data.favorited);
+
+          const card = button.closest('.js-favorite-card');
+          if (card && !result.data.favorited) {
+            card.hidden = true;
+          }
+        }
+      })
+      .catch(function () {
+        showToast('حدث خطأ في الاتصال، حاول مجدداً', true);
+      });
   });
 });
