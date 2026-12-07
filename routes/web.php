@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\MyItemController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/my-items', [MyItemController::class, 'index'])->name('items.mine');
+    Route::get('/items/create', [MyItemController::class, 'create'])->name('items.create');
+    Route::post('/items', [MyItemController::class, 'store'])->name('items.store');
+    Route::get('/items/{item}/edit', [MyItemController::class, 'edit'])->name('items.edit');
+    Route::put('/items/{item}', [MyItemController::class, 'update'])->name('items.update');
+    Route::patch('/items/{item}/toggle', [MyItemController::class, 'toggle'])->name('items.toggle');
+    Route::delete('/items/{item}', [MyItemController::class, 'destroy'])->name('items.destroy');
 });
 
 require __DIR__.'/auth.php';
