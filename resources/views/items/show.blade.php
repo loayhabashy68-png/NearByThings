@@ -179,8 +179,6 @@
                       data-url="{{ route('favorites.toggle', $item) }}" aria-pressed="{{ $isFavorite ? 'true' : 'false' }}" aria-label="إضافة إلى المفضلة"><x-icon name="heart" /></button>
             @endunless
           </div>
-          @unless ($isOwner)
-            @endunless
         </aside>
       </div>
 

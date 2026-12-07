@@ -62,7 +62,7 @@
         <button class="icon-btn menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><x-icon name="menu" /></button>
         <span class="admin-topbar__title">منصة إدارة غرضك قريب</span>
         <div class="header-actions">
-          <a href="{{ route('profile.show') }}" class="icon-btn" aria-label="الإشعارات">
+          <a href="{{ route('notifications.index') }}" class="icon-btn" aria-label="الإشعارات">
             <x-icon name="bell" />
             @if (auth()->user()->unreadNotificationsCount() > 0)<span class="dot"></span>@endif
           </a>
