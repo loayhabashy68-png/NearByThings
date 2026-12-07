@@ -23,6 +23,9 @@ class ProfileUpdateRequest extends FormRequest
             ],
             'phone' => ['required', 'regex:/^09[0-9]{8}$/'],
             'address' => ['required', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180', 'required_with:latitude'],
         ];
     }
 
@@ -35,6 +38,9 @@ class ProfileUpdateRequest extends FormRequest
             'email.*' => 'أدخل بريداً إلكترونياً صحيحاً',
             'phone.*' => 'رقم الهاتف يجب أن يبدأ بـ 09 ويتكون من 10 أرقام',
             'address.*' => 'أدخل منطقتك',
+            'city.*' => 'اسم المدينة طويل جداً',
+            'latitude.*' => 'حدد موقعك على الخريطة بشكل صحيح',
+            'longitude.*' => 'حدد موقعك على الخريطة بشكل صحيح',
         ];
     }
 }
