@@ -50,6 +50,12 @@ confirmForms.forEach(function (form) {
   });
 });
 
+document.querySelectorAll('.js-auto-submit').forEach(function (field) {
+  field.addEventListener('change', function () {
+    field.form.submit();
+  });
+});
+
 const favButtons = document.querySelectorAll('.js-fav');
 
 favButtons.forEach(function (button) {
