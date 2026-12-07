@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\ItemRequest;
+use App\Models\Review;
 use App\Support\Geo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,9 +24,18 @@ class ProfileController extends Controller
             ->latest()
             ->get();
 
+        $reviews = Review::where('reviewed_user_id', $user->id)
+            ->with(['reviewer', 'request.item'])
+            ->latest()
+            ->get();
+
+        $completedDeals = ItemRequest::involving($user)->where('status', 'finished')->count();
+
         return view('profile.show', [
             'user' => $user,
             'items' => $items,
+            'reviews' => $reviews,
+            'completedDeals' => $completedDeals,
         ]);
     }
 

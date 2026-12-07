@@ -3,11 +3,14 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\DealController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MyItemController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RequestController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 
@@ -56,6 +59,14 @@ Route::middleware('auth')->group(function () {
     Route::patch('/requests/{itemRequest}/receive', [DealController::class, 'confirmReceipt'])->name('requests.receive');
     Route::patch('/requests/{itemRequest}/return', [DealController::class, 'reportReturn'])->name('requests.return');
     Route::patch('/requests/{itemRequest}/return/confirm', [DealController::class, 'confirmReturn'])->name('requests.return.confirm');
+
+    Route::post('/requests/{itemRequest}/review', [ReviewController::class, 'store'])->name('reviews.store');
+
+    // الإشعارات وسجل التعاملات
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
+    Route::get('/notifications/{notification}', [NotificationController::class, 'open'])->whereNumber('notification')->name('notifications.open');
+    Route::get('/history', [HistoryController::class, 'index'])->name('history.index');
 });
 
 // ===== لوحة المشرف =====
