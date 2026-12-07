@@ -528,3 +528,14 @@
 }
 
 .section--first { margin-top: 16px; }
+
+.search-box { flex-wrap: wrap; }
+
+.search-box .deal-filter {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.category-card__icon--emoji { font-size: 26px; }
+
+.category-card { text-align: center; }
