@@ -32,6 +32,8 @@
 
   @stack('modals')
 
+  <div @class(['toast', 'toast--error' => session('toast_type') === 'error']) id="toast" role="status" aria-live="polite" data-message="{{ session('toast') }}" hidden></div>
+
   @stack('libraries')
   <script src="{{ asset('assets/js/main.js') }}"></script>
   @stack('scripts')
