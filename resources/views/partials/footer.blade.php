@@ -4,7 +4,7 @@
       <div class="site-footer__top">
         <div class="site-footer__about">
           <a href="{{ route('home') }}" class="brand">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="" width="160" height="205">
             <span>غرضك قريب</span>
           </a>
           <p>منصتك المحلية للبيع، التبادل والتأجير بكل سهولة وأمان في حيك ومحيطك</p>

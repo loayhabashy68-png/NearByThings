@@ -22,7 +22,7 @@
       <div class="modal__body">
         <div class="request-summary">
           @if ($item->mainImageUrl())
-            <img src="{{ $item->mainImageUrl() }}" alt="">
+            <img src="{{ $item->mainImageUrl() }}" alt="" loading="lazy">
           @endif
           <div>
             <span class="badge badge--{{ $item->transaction_type }}">{{ $item->typeLabel() }}</span>

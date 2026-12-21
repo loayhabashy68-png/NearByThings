@@ -7,6 +7,7 @@
 @push('styles')
   <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}">
   <!-- مكتبة AOS للحركة -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
 @endpush
 
@@ -14,9 +15,9 @@
   <main>
     <!-- القسم الترحيبي + البحث -->
     <section class="hero">
-      <img class="hero__float hero__float--right" src="{{ asset('assets/images/items/coffee.jpg') }}" alt="" aria-hidden="true">
-      <img class="hero__float hero__float--left" src="{{ asset('assets/images/items/helmet.jpg') }}" alt="" aria-hidden="true">
-      <img class="hero__float hero__float--left-small" src="{{ asset('assets/images/items/camera.jpg') }}" alt="" aria-hidden="true">
+      <img class="hero__float hero__float--right" src="{{ asset('assets/images/items/coffee.jpg') }}" width="289" height="216" alt="" aria-hidden="true">
+      <img class="hero__float hero__float--left" src="{{ asset('assets/images/items/helmet.jpg') }}" width="288" height="215" alt="" aria-hidden="true">
+      <img class="hero__float hero__float--left-small" src="{{ asset('assets/images/items/camera.jpg') }}" width="289" height="216" alt="" aria-hidden="true">
 
       <div class="container">
         <h1 class="hero__title" data-aos="fade-up">غرضك <span class="highlight">قريب</span> منك</h1>
@@ -154,9 +155,9 @@
 @endsection
 
 @push('libraries')
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 @endpush
 
 @push('scripts')
-  <script src="{{ asset('assets/js/home.js') }}"></script>
+  <script defer src="{{ asset('assets/js/home.js') }}"></script>
 @endpush

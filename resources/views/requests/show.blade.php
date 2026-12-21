@@ -438,5 +438,5 @@
 @endpush
 
 @push('scripts')
-  <script src="{{ asset('assets/js/modal.js') }}"></script>
+  <script defer src="{{ asset('assets/js/modal.js') }}"></script>
 @endpush

@@ -102,5 +102,5 @@
 @endsection
 
 @push('scripts')
-  <script src="{{ asset('assets/js/profile.js') }}"></script>
+  <script defer src="{{ asset('assets/js/profile.js') }}"></script>
 @endpush

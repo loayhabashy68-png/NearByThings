@@ -17,7 +17,7 @@
     <div class="container">
       <section class="auth-card">
         <div class="auth-intro">
-          <div class="auth-intro__logo"><img src="{{ asset('assets/images/logo.png') }}" alt=""></div>
+          <div class="auth-intro__logo"><img src="{{ asset('assets/images/logo.png') }}" alt="" width="160" height="205"></div>
         </div>
         <nav class="auth-tabs" aria-label="نوع النموذج">
           <a href="{{ route('login') }}">تسجيل الدخول</a>
@@ -97,6 +97,6 @@
 @endsection
 
 @push('scripts')
-  <script src="{{ asset('assets/js/validation.js') }}"></script>
-  <script src="{{ asset('assets/js/register.js') }}"></script>
+  <script defer src="{{ asset('assets/js/validation.js') }}"></script>
+  <script defer src="{{ asset('assets/js/register.js') }}"></script>
 @endpush

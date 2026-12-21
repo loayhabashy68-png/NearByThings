@@ -7,9 +7,8 @@
   <title>@yield('title') - لوحة المشرف - غرضك قريب</title>
   <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="preload" href="{{ asset('assets/fonts/tajawal-400-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 
   <link rel="stylesheet" href="{{ asset('assets/css/variables.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/base.css') }}">
@@ -25,7 +24,7 @@
     <!-- القائمة الجانبية -->
     <aside class="admin-sidebar" id="admin-sidebar">
       <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-        <img src="{{ asset('assets/images/logo.png') }}" alt="">
+        <img src="{{ asset('assets/images/logo.png') }}" alt="" width="160" height="205">
         <span>
           <strong>غرضك قريب</strong>
           <small>لوحة المشرف</small>
@@ -80,8 +79,8 @@
 
   <div @class(['toast', 'toast--error' => session('toast_type') === 'error']) id="toast" role="status" aria-live="polite" data-message="{{ session('toast') }}" hidden></div>
 
-  <script src="{{ asset('assets/js/main.js') }}"></script>
-  <script src="{{ asset('assets/js/admin.js') }}"></script>
+  <script defer src="{{ asset('assets/js/main.js') }}"></script>
+  <script defer src="{{ asset('assets/js/admin.js') }}"></script>
   @stack('scripts')
 </body>
 </html>

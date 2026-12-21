@@ -10,9 +10,8 @@
   <title>@yield('title') - غرضك قريب</title>
   <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="preload" href="{{ asset('assets/fonts/tajawal-400-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 
   {{-- ملفات CSS المشتركة --}}
   <link rel="stylesheet" href="{{ asset('assets/css/variables.css') }}">
@@ -36,7 +35,7 @@
   <div @class(['toast', 'toast--error' => session('toast_type') === 'error']) id="toast" role="status" aria-live="polite" data-message="{{ session('toast') }}" hidden></div>
 
   @stack('libraries')
-  <script src="{{ asset('assets/js/main.js') }}"></script>
+  <script defer src="{{ asset('assets/js/main.js') }}"></script>
   @stack('scripts')
 </body>
 </html>

@@ -79,7 +79,7 @@
                 <td>
                   <a href="{{ route('requests.show', $deal) }}" class="thumb-cell">
                     @if ($item->mainImageUrl())
-                      <img src="{{ $item->mainImageUrl() }}" alt="">
+                      <img src="{{ $item->mainImageUrl() }}" alt="" loading="lazy">
                     @else
                       <span class="thumb-cell__empty"></span>
                     @endif

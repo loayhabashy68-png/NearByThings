@@ -24,6 +24,7 @@
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('assets/css/forms.css') }}">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="{{ asset('assets/css/item-form.css') }}">
 @endpush
@@ -347,10 +348,10 @@
 @endsection
 
 @push('libraries')
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 @endpush
 
 @push('scripts')
-  <script src="{{ asset('assets/js/location-picker.js') }}"></script>
-  <script src="{{ asset('assets/js/item-form.js') }}"></script>
+  <script defer src="{{ asset('assets/js/location-picker.js') }}"></script>
+  <script defer src="{{ asset('assets/js/item-form.js') }}"></script>
 @endpush

@@ -5,6 +5,7 @@
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('assets/css/forms.css') }}">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="{{ asset('assets/css/item-details.css') }}">
 @endpush
@@ -54,7 +55,7 @@
           <section class="panel gallery" aria-label="صور الغرض">
             <div class="gallery__main">
               @if ($images->isNotEmpty())
-                <img id="gallery-main" src="{{ $images->first()->url() }}" alt="{{ $item->title }}">
+                <img id="gallery-main" fetchpriority="high" src="{{ $images->first()->url() }}" alt="{{ $item->title }}">
               @else
                 <span class="item-card__placeholder"><x-icon name="image" /></span>
               @endif
@@ -68,7 +69,7 @@
               <div class="gallery__thumbs">
                 @foreach ($images as $image)
                   <button @class(['thumb', 'is-active' => $loop->first]) type="button" data-src="{{ $image->url() }}" data-index="{{ $loop->iteration }}" aria-label="الصورة {{ $loop->iteration }}">
-                    <img src="{{ $image->url() }}" alt="">
+                    <img src="{{ $image->url() }}" alt="" loading="lazy">
                   </button>
                 @endforeach
               </div>
@@ -217,9 +218,9 @@
 @endpush
 
 @push('libraries')
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 @endpush
 
 @push('scripts')
-  <script src="{{ asset('assets/js/item-details.js') }}"></script>
+  <script defer src="{{ asset('assets/js/item-details.js') }}"></script>
 @endpush

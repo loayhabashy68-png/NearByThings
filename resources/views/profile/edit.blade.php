@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="{{ asset('assets/css/forms.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/profile.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/profile-edit.css') }}">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 @endpush
 
@@ -106,11 +107,11 @@
 
 @push('libraries')
   <!-- مكتبة الخرائط Leaflet -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 @endpush
 
 @push('scripts')
-  <script src="{{ asset('assets/js/location-picker.js') }}"></script>
-  <script src="{{ asset('assets/js/validation.js') }}"></script>
-  <script src="{{ asset('assets/js/profile-edit.js') }}"></script>
+  <script defer src="{{ asset('assets/js/location-picker.js') }}"></script>
+  <script defer src="{{ asset('assets/js/validation.js') }}"></script>
+  <script defer src="{{ asset('assets/js/profile-edit.js') }}"></script>
 @endpush
