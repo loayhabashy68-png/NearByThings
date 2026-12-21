@@ -65,7 +65,7 @@
                     <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" class="js-confirm" data-confirm="هل تريد حذف هذا التصنيف؟">
                       @csrf
                       @method('DELETE')
-                      <button type="submit" class="btn btn--text-danger btn--xs">حذف</button>
+                      <button type="submit" class="btn btn--danger btn--xs">حذف</button>
                     </form>
                   @endif
                 </div>
@@ -96,7 +96,7 @@
                     <form method="POST" action="{{ route('admin.conditions.destroy', $condition) }}" class="js-confirm" data-confirm="هل تريد حذف هذه الحالة؟">
                       @csrf
                       @method('DELETE')
-                      <button type="submit" class="btn btn--text-danger btn--xs">حذف</button>
+                      <button type="submit" class="btn btn--danger btn--xs">حذف</button>
                     </form>
                   @endif
                 </div>

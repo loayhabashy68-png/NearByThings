@@ -484,14 +484,16 @@
 
 .drawer {
   position: fixed;
-  top: 0;
-  bottom: 0;
-  inset-inline-end: 0;
+  inset: 0;
   z-index: 61;
-  width: min(480px, 100%);
+  width: min(560px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100vh - 40px);
+  margin: auto;
   overflow-y: auto;
   background: var(--color-surface);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
 
 .drawer__head {

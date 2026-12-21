@@ -84,7 +84,7 @@
                   <form method="POST" action="{{ route('admin.items.block', $item) }}" class="js-confirm" data-confirm="هل تريد حجب هذا الإعلان؟">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="btn btn--text-danger btn--xs"><x-icon name="ban" />حجب</button>
+                    <button type="submit" class="btn btn--danger btn--xs"><x-icon name="ban" />حجب</button>
                   </form>
                 @endif
               </td>

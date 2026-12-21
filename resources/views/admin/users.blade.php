@@ -41,7 +41,7 @@
             <td>{{ $user->address ?: '—' }}</td>
             <td><span class="rating-cell"><x-icon name="star" />{{ number_format($user->rate, 1) }}</span></td>
             <td>{{ $user->active_items_count }} إعلان</td>
-            <td><a href="{{ request()->fullUrlWithQuery(['user' => $user->id]) }}" class="link">عرض</a></td>
+            <td><a href="{{ request()->fullUrlWithQuery(['user' => $user->id]) }}" class="btn btn--light btn--xs"><x-icon name="eye" />عرض</a></td>
           </tr>
         @endforeach
       </tbody>
