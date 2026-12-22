@@ -22,6 +22,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // المشرف يذهب إلى لوحة التحكم، وباقي المستخدمين إلى ملفهم الشخصي
+        if ($request->user()->is_admin) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return redirect()->intended(route('profile.show', absolute: false));
     }
 
