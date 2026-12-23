@@ -11,12 +11,12 @@ class Dates
         7 => 'تموز', 8 => 'آب', 9 => 'أيلول', 10 => 'تشرين الأول', 11 => 'تشرين الثاني', 12 => 'كانون الأول',
     ];
 
-    // "نيسان 2026"
+    // "تشرين الأول 2026"
     public static function monthYear(?CarbonInterface $date): string
     {
         return $date ? self::MONTHS[$date->month].' '.$date->year : '';
     }
-
+    // "1 تشرين الأول 2026"
     public static function full(?CarbonInterface $date): string
     {
         return $date ? $date->day.' '.self::MONTHS[$date->month].' '.$date->year : '';
@@ -75,6 +75,7 @@ class Dates
             $n === 1 => $one,
             $n === 2 => $two,
             $n <= 10 => $n.' '.$few,
+            $n % 100 >= 3 && $n % 100 <= 10 => $n.' '.$few,
             default => $n.' '.$one,
         };
     }
