@@ -50,8 +50,9 @@
 
         <div class="quick-links">
           <span class="muted">تصفح سريع:</span>
+          <button type="button" @class(['chip', 'js-quick-category', 'is-active' => $filters['categoryId'] === null]) data-category="">الكل</button>
           @foreach ($categories->take(5) as $category)
-            <a href="{{ route('search', ['category' => $category->id]) }}" @class(['chip', 'is-active' => $filters['categoryId'] === $category->id])>{{ $category->category_name }}</a>
+            <button type="button" @class(['chip', 'js-quick-category', 'is-active' => $filters['categoryId'] === $category->id]) data-category="{{ $category->id }}">{{ $category->category_name }}</button>
           @endforeach
         </div>
       </div>
@@ -62,18 +63,19 @@
       <aside class="panel filters">
         <div class="filters__head">
           <h2><x-icon name="sliders" />تصفية النتائج</h2>
-          <a href="{{ route('search') }}" class="link">إعادة تعيين</a>
         </div>
 
         <fieldset class="filter-group">
           <legend>نوع العملية <span class="muted">متعدد الخيارات</span></legend>
-          @foreach (['sale' => 'بيع', 'rent' => 'تأجير', 'exchange' => 'تبادل'] as $key => $label)
-            <label class="filter-check">
-              <input type="checkbox" name="types[]" value="{{ $key }}" @checked(in_array($key, $filters['types']))>
-              <span>{{ $label }}</span>
-              <span class="filter-check__count">{{ $typeCounts[$key] }}</span>
-            </label>
-          @endforeach
+          <div class="filter-row">
+            @foreach (['sale' => 'بيع', 'rent' => 'تأجير', 'exchange' => 'تبادل'] as $key => $label)
+              <label class="filter-check filter-check--pill">
+                <input type="checkbox" name="types[]" value="{{ $key }}" @checked(in_array($key, $filters['types']))>
+                <span>{{ $label }}</span>
+                <span class="filter-check__count">{{ $typeCounts[$key] }}</span>
+              </label>
+            @endforeach
+          </div>
         </fieldset>
 
         <fieldset class="filter-group">
@@ -114,15 +116,20 @@
 
         <fieldset class="filter-group">
           <legend>حالة الغرض</legend>
-          @foreach ($conditions as $condition)
-            <label class="filter-check filter-check--plain">
-              <input type="checkbox" name="conditions[]" value="{{ $condition->id }}" @checked(in_array($condition->id, $filters['conditionIds']))>
-              <span>{{ $condition->condition_name }}</span>
-            </label>
-          @endforeach
+          <div class="filter-row">
+            @foreach ($conditions as $condition)
+              <label class="filter-check filter-check--pill">
+                <input type="checkbox" name="conditions[]" value="{{ $condition->id }}" @checked(in_array($condition->id, $filters['conditionIds']))>
+                <span>{{ $condition->condition_name }}</span>
+              </label>
+            @endforeach
+          </div>
         </fieldset>
 
-        <button type="submit" class="btn btn--primary btn--block"><x-icon name="check" />تطبيق الفلاتر</button>
+        <div class="filters__actions">
+          <button type="submit" class="btn btn--primary"><x-icon name="check" />تطبيق الفلاتر</button>
+          <a href="{{ route('search') }}" class="btn btn--outline"><x-icon name="x" />إلغاء الفلاتر</a>
+        </div>
       </aside>
 
       <!-- النتائج -->

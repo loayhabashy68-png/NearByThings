@@ -20,6 +20,14 @@ locateButton.addEventListener('click', function () {
   );
 });
 
+// ===== أزرار التصنيفات السريعة: تغيّر التصنيف وتبقي باقي الفلاتر =====
+document.querySelectorAll('.js-quick-category').forEach(function (button) {
+  button.addEventListener('click', function () {
+    document.getElementById('filter-category').value = button.dataset.category;
+    searchForm.submit();
+  });
+});
+
 // ===== الخريطة =====
 const mapBox = document.getElementById('results-map');
 const grid = document.getElementById('results-grid');

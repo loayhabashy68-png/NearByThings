@@ -76,6 +76,11 @@
   margin-top: 14px;
 }
 
+.quick-links .chip {
+  cursor: pointer;
+  font-family: inherit;
+}
+
 /* تخطيط الصفحة */
 .search-layout {
   display: grid;
@@ -165,6 +170,52 @@
   background: none;
   font-size: 13px;
 }
+
+/* صف خيارات على شكل أزرار صغيرة (نوع العملية، حالة الغرض) */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.filter-check--pill {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 0;
+  padding: 5px 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-text-soft);
+}
+
+.filter-check--pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-check--pill:has(input:checked) {
+  background: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
+.filter-check--pill:has(input:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+.filter-check--pill .filter-check__count {
+  margin-inline-start: 0;
+  min-width: 20px;
+  padding-inline: 5px;
+  font-size: 10.5px;
+}
+
+/* أزرار تطبيق/إلغاء الفلاتر */
+.filters__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.filters__actions .btn { flex: 1; padding-inline: 10px; }
 
 .radius-options {
   display: grid;
